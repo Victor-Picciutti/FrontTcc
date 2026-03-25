@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstudeX | Professor - Criar Atividade</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/atividadeProfessor.css">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<section class="user-dashboard">
+    <!-- SIDEBAR (Menu Lateral) - VERSÃO PROFESSOR -->
+    <div class="sidebar professor-sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-bars menu-icon" id="menu-toggle"></i>
+            <span class="logo-text">EstudeX <span class="professor-badge">Prof</span></span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="professorPerfil.html" class="nav-item"><i class="fas fa-user"></i> <span>Perfil</span></a></li>
+                <li><a href="atividades.html" class="nav-item active"><i class="fas fa-tasks"></i> <span>Atividades</span></a></li>
+                <li><a href="professorTurma.html" class="nav-item"><i class="fas fa-users"></i> <span>Turmas</span></a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="configuracoes-Estudex.html" class="nav-item">
+                <i class="fas fa-cog"></i> <span>Configurações</span>
+            </a>
+            <a href="login.html" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i> <span>Sair</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <div class="atividade-container">
+
+            <!-- Cabeçalho da página -->
+            <div class="atividade-card header-card">
+                <h1 class="page-title">
+                    <i class="fas fa-plus-circle"></i> Criar Nova Atividade
+                </h1>
+                <p class="page-subtitle">
+                    Preencha os dados abaixo para criar uma atividade para seus alunos
+                </p>
+            </div>
+
+            <!-- Card Principal - Criar Atividade -->
+            <div class="atividade-card create-card">
+                
+                <!-- Informações Básicas da Atividade -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-info-circle"></i> Informações Básicas
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipoAtividade"><i class="fas fa-tag"></i> Tipo de Atividade *</label>
+                            <select id="tipoAtividade" class="form-control" required>
+                                <option value="">Selecione o tipo de atividade</option>
+                                <option value="redacao">📝 Redação</option>
+                                <option value="questao">❓ Questão</option>
+                                <option value="videoaula">🎥 Videoaula</option>
+                                <option value="simulado">📊 Simulado</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dataCriacao"><i class="fas fa-calendar"></i> Data de Criação</label>
+                            <input type="text" id="dataCriacao" class="form-control" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="turma"><i class="fas fa-users"></i> Turma *</label>
+                            <select id="turma" class="form-control" required>
+                                <option value="">Selecione a turma</option>
+                                <option value="3A">3º Ano A - Ensino Médio</option>
+                                <option value="3B">3º Ano B - Ensino Médio</option>
+                                <option value="2A">2º Ano A - Ensino Médio</option>
+                                <option value="2B">2º Ano B - Ensino Médio</option>
+                                <option value="1A">1º Ano A - Ensino Médio</option>
+                                <option value="1B">1º Ano B - Ensino Médio</option>
+                                <option value="pre-vestibular">Pré-Vestibular</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="disciplina"><i class="fas fa-book"></i> Disciplina *</label>
+                            <select id="disciplina" class="form-control" required>
+                                <option value="">Selecione a disciplina</option>
+                                <option value="matematica">Matemática</option>
+                                <option value="portugues">Português</option>
+                                <option value="historia">História</option>
+                                <option value="geografia">Geografia</option>
+                                <option value="ciencias">Ciências</option>
+                                <option value="fisica">Física</option>
+                                <option value="quimica">Química</option>
+                                <option value="biologia">Biologia</option>
+                                <option value="ingles">Inglês</option>
+                                <option value="redacao">Redação</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO REDAÇÃO -->
+                <div id="secaoRedacao" class="form-section atividade-specific" style="display: none;">
+                    <h2 class="section-title">
+                        <i class="fas fa-pen-fancy"></i> Configurações da Redação
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="tituloRedacao"><i class="fas fa-heading"></i> Título da Redação *</label>
+                        <input type="text" id="tituloRedacao" class="form-control" placeholder="Ex: Redação Semanal - Tema Sociedade">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temaRedacao"><i class="fas fa-lightbulb"></i> Tema da Redação *</label>
+                        <input type="text" id="temaRedacao" class="form-control" placeholder="Ex: Os desafios da inclusão digital no Brasil">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textoApoio"><i class="fas fa-file-alt"></i> Texto de Apoio *</label>
+                        <textarea id="textoApoio" class="form-control" rows="6" placeholder="Digite o texto motivador para os alunos..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instrucoes"><i class="fas fa-list-ol"></i> Instruções Adicionais</label>
+                        <textarea id="instrucoes" class="form-control" rows="3" placeholder="Instruções específicas para esta redação..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dataEntregaRedacao"><i class="fas fa-clock"></i> Data de Entrega</label>
+                            <input type="date" id="dataEntregaRedacao" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="notaMaximaRedacao"><i class="fas fa-star"></i> Nota Máxima</label>
+                            <input type="number" id="notaMaximaRedacao" class="form-control" value="100" min="0" max="1000">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO QUESTÃO -->
+                <div id="secaoQuestao" class="form-section atividade-specific" style="display: none;">
+                    <h2 class="section-title">
+                        <i class="fas fa-puzzle-piece"></i> Configurações da Questão
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tipoQuestao"><i class="fas fa-check-circle"></i> Tipo de Questão *</label>
+                            <select id="tipoQuestao" class="form-control">
+                                <option value="">Selecione o tipo</option>
+                                <option value="assertiva">✅ Assertiva (Verdadeiro ou Falso)</option>
+                                <option value="alternativa">🔘 Múltipla Escolha</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dificuldadeQuestao"><i class="fas fa-chart-line"></i> Dificuldade</label>
+                            <select id="dificuldadeQuestao" class="form-control">
+                                <option value="facil">Fácil</option>
+                                <option value="medio" selected>Médio</option>
+                                <option value="dificil">Difícil</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Questões -->
+                    <div id="listaQuestoes" class="questoes-lista">
+                        <!-- As questões serão adicionadas aqui dinamicamente -->
+                    </div>
+
+                    <button type="button" id="btnAdicionarQuestao" class="btn-secondary">
+                        <i class="fas fa-plus"></i> Adicionar Questão
+                    </button>
+                </div>
+
+                <!-- SEÇÃO VIDEOAULA -->
+                <div id="secaoVideoaula" class="form-section atividade-specific" style="display: none;">
+                    <h2 class="section-title">
+                        <i class="fas fa-video"></i> Configurações da Videoaula
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="tituloVideoaula"><i class="fas fa-heading"></i> Título da Videoaula *</label>
+                        <input type="text" id="tituloVideoaula" class="form-control" placeholder="Ex: Aula 1 - Introdução à Geometria">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descricaoVideoaula"><i class="fas fa-align-left"></i> Descrição *</label>
+                        <textarea id="descricaoVideoaula" class="form-control" rows="4" placeholder="Descreva o conteúdo da videoaula..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="urlVideo"><i class="fab fa-youtube"></i> URL do Vídeo *</label>
+                            <input type="url" id="urlVideo" class="form-control" placeholder="https://www.youtube.com/watch?v=...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="duracaoVideo"><i class="fas fa-clock"></i> Duração (minutos)</label>
+                            <input type="number" id="duracaoVideo" class="form-control" placeholder="45" min="1" max="300">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="materiaisComplementares"><i class="fas fa-paperclip"></i> Materiais Complementares</label>
+                        <textarea id="materiaisComplementares" class="form-control" rows="3" placeholder="Links para artigos, PDFs ou materiais de apoio..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="topicosAula"><i class="fas fa-list"></i> Tópicos Abordados</label>
+                        <input type="text" id="topicosAula" class="form-control" placeholder="Ex: Funções, Trigonometria, Geometria">
+                    </div>
+                </div>
+
+                <!-- SEÇÃO SIMULADO -->
+                <div id="secaoSimulado" class="form-section atividade-specific" style="display: none;">
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-list"></i> Configurações do Simulado
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tituloSimulado"><i class="fas fa-heading"></i> Título do Simulado *</label>
+                            <input type="text" id="tituloSimulado" class="form-control" placeholder="Ex: Simulado ENEM - Matemática">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="quantidadeQuestoes"><i class="fas fa-sort-numeric-up"></i> Quantidade de Questões</label>
+                            <input type="number" id="quantidadeQuestoes" class="form-control" value="10" min="1" max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tempoTotal"><i class="fas fa-hourglass-half"></i> Tempo Total (minutos)</label>
+                            <input type="number" id="tempoTotal" class="form-control" value="120" min="10" max="300">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="notaMinima"><i class="fas fa-check-circle"></i> Nota Mínima para Aprovação</label>
+                            <input type="number" id="notaMinima" class="form-control" value="60" min="0" max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="materiasSimulado"><i class="fas fa-layer-group"></i> Matérias Abordadas *</label>
+                        <select id="materiasSimulado" class="form-control" multiple size="4">
+                            <option value="matematica">Matemática</option>
+                            <option value="portugues">Português</option>
+                            <option value="historia">História</option>
+                            <option value="geografia">Geografia</option>
+                            <option value="ciencias">Ciências</option>
+                            <option value="fisica">Física</option>
+                            <option value="quimica">Química</option>
+                            <option value="biologia">Biologia</option>
+                            <option value="ingles">Inglês</option>
+                            <option value="redacao">Redação</option>
+                        </select>
+                        <small class="form-text text-muted">Segure Ctrl para selecionar múltiplas matérias</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instrucoesSimulado"><i class="fas fa-info-circle"></i> Instruções do Simulado</label>
+                        <textarea id="instrucoesSimulado" class="form-control" rows="4" placeholder="Instruções específicas para realização do simulado..."></textarea>
+                    </div>
+
+                    <div class="form-checkbox">
+                        <label>
+                            <input type="checkbox" id="mostrarGabarito">
+                            <i class="fas fa-check-square"></i> Mostrar gabarito ao final
+                        </label>
+                        <label>
+                            <input type="checkbox" id="permitirTentativas">
+                            <i class="fas fa-redo-alt"></i> Permitir múltiplas tentativas
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="window.location.href='professor-atividades.html'">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="button" id="btnSalvarAtividade" class="btn-primary">
+                        <i class="fas fa-save"></i> Publicar Atividade
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="js/atividadeProfessor.js"></script>
+</body>
+</html>

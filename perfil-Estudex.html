@@ -1,105 +1,108 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EstudeX | Plataforma de Estudos Personalizados</title>
+    <title>EstudeX - Perfil do Usuário</title>
     <link rel="stylesheet" href="css/perfil.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Script do Font Awesome para os ícones -->
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/themes.css">
+
 </head>
 <body>
 
-    <!--  USUÁRIO (NOVA SEÇÃO ) -->
-    <section class="user-dashboard">
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <i class="fas fa-bars menu-icon"></i>
+    <div class="app-layout">
+        
+            <!--  Logo -->
+            
+           
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-bars menu-icon" id="menu-toggle"></i>
+                    <span class="logo-text">EstudeX</span>
+                </div>
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><a href="home-Estudex.html" class="nav-item active"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                        <li><a href="perfil-Estudex.html" class="nav-item"><i class="fas fa-user"></i> <span>Perfil</span></a></li>
+                        <li><a href="duvidas-Estudex.html" class="nav-item"><i class="fas fa-question-circle"></i> <span>Dúvidas</span></a></li>
+                        <li><a href="atividades-Estudex.html" class="nav-item"><i class="fas fa-tasks"></i> <span>Atividades</span></a></li>
+                        <li><a href="desempenho-Estudex.html" class="nav-item"><i class="fas fa-chart-line"></i> <span>Desempenho</span></a></li>
+                        <li><a href="enem.html" class="nav-item"><i class="fas fa-book"></i> <span>Enem</span></a></li>
+                        <li><a href="contrate.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Contrate-nos</span></a></li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer">
+                    <a href="configuracoes-Estudex.html" class="nav-item"><i class="fas fa-cog"></i> <span>Configurações</span></a>
+                </div>
             </div>
-            <nav class="sidebar-nav">
-                <ul>
-                    <li><a href="#" class="nav-item"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="#" class="nav-item active"><i class="fas fa-user"></i> Perfil</a></li>
-                    <li><a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Dúvidas</a></li>
-                    <li><a href="#" class="nav-item"><i class="fas fa-tasks"></i> Atividades</a></li>
-                    <li><a href="#" class="nav-item"><i class="fas fa-chart-line"></i> Desempenho</a></li>
-                </ul>
-            </nav>
-            <div class="sidebar-footer">
-                <a href="#" class="nav-item"><i class="fas fa-cog"></i> Configurações</a>
-            </div>
-        </aside>
+    
 
-        <main class="dashboard-content">
-            <div class="profile-section">
-                
-                <!-- CARD PRINCIPAL: PERFIL E BIO -->
-                <div class="profile-card main-profile">
-                    <div class="profile-header">
-                        <div class="profile-avatar-container">
-                            <img src="img/avatar-placeholder.png" alt="Avatar do Usuário" class="profile-avatar">
-                        </div>
-                        <div class="profile-info">
-                            <h3 class="profile-name">Nome do Usuário</h3>
-                            <p class="profile-institution">Instituição de Ensino</p>
-                            <div class="profile-level">
-                                <span class="level-label">Nível</span>
-                                <div class="level-bar-container">
-                                    <div class="level-bar" style="width: 70%;"></div>
-                                </div>
-                                <span class="level-value">M2 (70%)</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="profile-bio">
-                        <h4 class="bio-title">SOBRE MIM</h4>
-                        <p class="bio-text">Aqui o estudante fará a bio dele. Uma breve descrição sobre seus objetivos, o que estuda e suas principais conquistas na plataforma.</p>
-                    </div>
+        <!-- Conteúdo Principal -->
+        <main class="main-content-perfil">
+          
 
-                    <div class="profile-tags">
+            <!-- 2. Header do Perfil -->
+            <section class="user-profile-header card">
+                <div class="user-avatar-area">
+                    <img src="avatar.png" alt="Avatar" class="avatar-profile">
+                    <div class="user-details">
+                        <h2>Nome do Usuário</h2>
+                        <p class="institution">Instituição de Ensino</p>
+                        <p class="level">Nível de Acesso: M2 (70%)</p>
+                    </div>
+                </div>
+                <div class="divider"></div>
+            </section>
+
+            <div class="profile-grid">
+                <!-- 3. Seção "Sobre Mim" -->
+                <section class="about-me-section card">
+                    <h3>SOBRE MIM <i class="fas fa-pencil-alt"></i></h3>
+                    <p>Aqui o estudante fará a bio dele. Uma breve descrição sobre seus objetivos, o que estuda e suas principais conquistas na plataforma. Otimizado para preencher melhor o espaço.</p>
+                    <div class="tags">
                         <span class="tag">#Matemática</span>
                         <span class="tag">#Vestibular</span>
                         <span class="tag">#Foco</span>
+                        <span class="tag">#Programação</span>
+                        <span class="tag">#Ciências</span>
                     </div>
-                </div>
+                </section>
 
-                <!-- CARDS DE INFORMAÇÃO SECUNDÁRIA -->
-                <div class="info-cards-container">
-                    
-                    <!-- CARD SELOS E CONQUISTAS -->
-                    <div class="info-card">
-                        <h4 class="card-title">SELOS E CONQUISTAS</h4>
-                        <div class="conquistas-content">
-                            <!-- Placeholder para selos/ícones -->
-                            <i class="fas fa-award conquista-icon"></i>
-                            <i class="fas fa-medal conquista-icon"></i>
-                            <i class="fas fa-star conquista-icon"></i>
-                        </div>
+                <!-- 4. Selos e Conquistas -->
+                <section class="achievements-section card">
+                    <h3>SELOS E CONQUISTAS</h3>
+                    <div class="seals-grid">
+                        <i class="fas fa-star gold"></i>
+                        <i class="fas fa-trophy silver"></i>
+                        <i class="fas fa-medal bronze"></i>
+                        <i class="fas fa-rocket"></i>
+                        <i class="fas fa-book"></i>
                     </div>
+                    <a href="#" class="cta-button view-all">Ver Todas</a>
+                </section>
 
-                    <!-- CARD RANKING -->
-                    <div class="info-card">
-                        <h4 class="card-title">RANKING</h4>
-                        <p>Ranking Atual: **#54**</p>
-                        <p>Ranking Passado: #60</p>
-                        <button class="btn-ranking">Ver Ranking Completo</button>
-                    </div>
+                <!-- 5. Ranking Global -->
+                <section class="ranking-section card">
+                    <h3><i class="fas fa-sort-amount-up"></i> RANKING GLOBAL</h3>
+                    <p>Ranking Atual: <span class="ranking-value">#54</span></p>
+                    <p>Melhoria: <span class="improvement">↑ 6 posições</span></p>
+                    <a href="#" class="cta-button view-all">Ver Ranking Completo</a>
+                </section>
 
-                </div>
-            </main>
-        </section>
-    
-    
-    <header class="main-header">...</header>
-    <section class="hero-section" id="inicio">...</section>
-    <section class="about-section" id="quemsomos">...</section>
-    <section class="reviews-section" id="avaliacoes">...</section>
-    <section class="contact-section" id="contrato">...</section>
-    <footer class="main-footer">...</footer>
+                <!-- Estatísticas Rápidas (Adicionado para preencher o layout) -->
+                <section class="stats-section card">
+                    <h3><i class="fas fa-chart-bar"></i> ESTATÍSTICAS RÁPIDAS</h3>
+                    <p>120 Atividades Concluídas</p>
+                    <p>85% Taxa de Acertos</p>
+                    <p>35 Horas de Estudo no Mês</p>
+                </section>
+            </div>
+        </main>
+    </div>
 
+    <script src="js/perfil.js"></script>
+    <script src="js/themes.js"></script>
 </body>
 </html>

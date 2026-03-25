@@ -3,11 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet" href="">
-    <script src="" defer></script>
-    <title>Atividades</title>
+    <title>EstudeX | Minhas Atividades</title>
+    <link rel="stylesheet" href="css/style-atividades.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/atividade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/themes.css">
+
 </head>
 <body>
+
+    <section class="user-dashboard">
+        <!-- SIDEBAR (Menu Lateral) -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-bars menu-icon" id="menu-toggle"></i>
+                <span class="logo-text">EstudeX</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="home-Estudex.html" class="nav-item"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                    <li><a href="perfil-Estudex.html" class="nav-item"><i class="fas fa-user"></i> <span>Perfil</span></a></li>
+                    <li><a href="duvidas-Estudex.html" class="nav-item"><i class="fas fa-question-circle"></i> <span>Dúvidas</span></a></li>
+                    <li><a href="atividades-Estudex.html" class="nav-item active"><i class="fas fa-tasks"></i> <span>Atividades</span></a></li>
+                    <li><a href="desempenho-Estudex.html" class="nav-item"><i class="fas fa-chart-line"></i> <span>Desempenho</span></a></li>
+                    <li><a href="enem.html" class="nav-item"><i class="fas fa-book"></i> <span>Enem</span></a></li>
+                    <li><a href="contrate.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Contrate-nos</span></a></li>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="configuracoes-Estudex.html" class="nav-item"><i class="fas fa-cog"></i> <span>Configurações</span></a>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="dashboard-content">
+            <h1 class="page-title"><i class="fas fa-tasks"></i> Minhas Atividades</h1>
+
+            <!-- CARD DE PROGRESSO GERAL -->
+            <div class="data-card progress-card">
+                <h2 class="card-title"><i class="fas fa-chart-pie"></i> Progresso Geral</h2>
+                <div class="progress-container">
+                    <div class="progress-circle">
+                        <svg viewBox="0 0 100 100" class="progress-svg">
+                            <circle cx="50" cy="50" r="45" class="progress-bg"></circle>
+                            <circle cx="50" cy="50" r="45" class="progress-fill" style="--progress: 68;"></circle>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-value">68%</span>
+                            <span class="progress-label">Completo</span>
+                        </div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat">
+                            <span class="stat-number">34</span>
+                            <span class="stat-label">Atividades Concluídas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">16</span>
+                            <span class="stat-label">Atividades Pendentes</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">92%</span>
+                            <span class="stat-label">Taxa de Acerto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="filters-container">
+                <button class="filter-btn active" data-filter="all"><i class="fas fa-list"></i> Todas</button>
+                <button class="filter-btn" data-filter="pending"><i class="fas fa-hourglass-half"></i> Pendentes</button>
+                <button class="filter-btn" data-filter="completed"><i class="fas fa-check-circle"></i> Concluídas</button>
+            </div>
+
+            <!-- GRID DE ATIVIDADES -->
+            <div class="activities-grid">
+                
+                <!-- ATIVIDADE PENDENTE 1 -->
+                <div class="activity-card pending" data-status="pending">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Exercício 01 – Matemática</h3>
+                        <span class="activity-status pending-status">Pendente</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Resolva os problemas de equações do segundo grau.</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 25 de Nov</span>
+                            <span class="activity-difficulty"><i class="fas fa-star"></i> Médio</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity start">Iniciar <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- ATIVIDADE PENDENTE 2 -->
+                <div class="activity-card pending" data-status="pending">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Leitura – Literatura Brasileira</h3>
+                        <span class="activity-status pending-status">Pendente</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Leia o capítulo 5 de "Dom Casmurro" e responda as questões.</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 28 de Nov</span>
+                            <span class="activity-difficulty"><i class="fas fa-star"></i> Fácil</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity start">Iniciar <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- ATIVIDADE PENDENTE 3 -->
+                <div class="activity-card pending" data-status="pending">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Prova – Física Quântica</h3>
+                        <span class="activity-status pending-status">Pendente</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Teste seu conhecimento sobre princípios da mecânica quântica.</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 22 de Nov</span>
+                            <span class="activity-difficulty"><i class="fas fa-star"></i> Difícil</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity start">Iniciar <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- ATIVIDADE CONCLUÍDA 1 -->
+                <div class="activity-card completed" data-status="completed">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Exercício 01 – Inglês</h3>
+                        <span class="activity-status completed-status"><i class="fas fa-check"></i> Concluído</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Exercícios de gramática e vocabulário em inglês.</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 20 de Nov</span>
+                            <span class="activity-score"><i class="fas fa-trophy"></i> 95/100</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity result">Ver Resultado <i class="fas fa-eye"></i></button>
+                </div>
+
+                <!-- ATIVIDADE CONCLUÍDA 2 -->
+                <div class="activity-card completed" data-status="completed">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Quiz – História Geral</h3>
+                        <span class="activity-status completed-status"><i class="fas fa-check"></i> Concluído</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Questões sobre os principais eventos históricos mundiais.</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 18 de Nov</span>
+                            <span class="activity-score"><i class="fas fa-trophy"></i> 88/100</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity result">Ver Resultado <i class="fas fa-eye"></i></button>
+                </div>
+
+                <!-- ATIVIDADE CONCLUÍDA 3 -->
+                <div class="activity-card completed" data-status="completed">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Redação – Português</h3>
+                        <span class="activity-status completed-status"><i class="fas fa-check"></i> Concluído</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Redação sobre sustentabilidade ambiental (mínimo 30 linhas).</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 15 de Nov</span>
+                            <span class="activity-score"><i class="fas fa-trophy"></i> 92/100</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity result">Ver Resultado <i class="fas fa-eye"></i></button>
+                </div>
+
+                <!-- ATIVIDADE PENDENTE 4 -->
+                <div class="activity-card pending" data-status="pending">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Projeto – Biologia</h3>
+                        <span class="activity-status pending-status">Pendente</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Crie um modelo 3D do sistema circulatório humano.</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 30 de Nov</span>
+                            <span class="activity-difficulty"><i class="fas fa-star"></i> Médio</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity start">Iniciar <i class="fas fa-arrow-right"></i></button>
+                </div>
+
+                <!-- ATIVIDADE CONCLUÍDA 4 -->
+                <div class="activity-card completed" data-status="completed">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Exercício 02 – Química</h3>
+                        <span class="activity-status completed-status"><i class="fas fa-check"></i> Concluído</span>
+                    </div>
+                    <div class="activity-content">
+                        <p class="activity-description">Balanceamento de equações químicas e cálculos estequiométricos.</p>
+                        <div class="activity-meta">
+                            <span class="activity-deadline"><i class="fas fa-calendar"></i> 12 de Nov</span>
+                            <span class="activity-score"><i class="fas fa-trophy"></i> 87/100</span>
+                        </div>
+                    </div>
+                    <button class="btn-activity result">Ver Resultado <i class="fas fa-eye"></i></button>
+                </div>
+
+            </div>
+        </main>
+    </section>
     
+    
+    <script src="js/atividades.js"></script>
+    <script src="js/themes.js"></script>
+
+
 </body>
 </html>

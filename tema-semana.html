@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstudeX | Central ENEM | Tema Redação</title>
+    <link rel="stylesheet" href="css/tema-redacao.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/enem.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body>
+    <section class="user-dashboard">
+        <!-- SIDEBAR (Menu Lateral) -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-bars menu-icon" id="menu-toggle"></i>
+                <span class="logo-text">EstudeX</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="home-Estudex.html" class="nav-item"><i class="fas fa-home"></i> <span>Home</span></a>
+                    </li>
+                    <li><a href="perfil-Estudex.html" class="nav-item"><i class="fas fa-user"></i>
+                            <span>Perfil</span></a></li>
+                    <li><a href="duvidas-Estudex.html" class="nav-item"><i class="fas fa-question-circle"></i>
+                            <span>Dúvidas</span></a></li>
+                    <li><a href="atividades-Estudex.html" class="nav-item"><i class="fas fa-tasks"></i>
+                            <span>Atividades</span></a></li>
+                    <li><a href="desempenho-Estudex.html" class="nav-item"><i class="fas fa-chart-line"></i>
+                            <span>Desempenho</span></a></li>
+                    <li><a href="enem.html" class="nav-item"><i class="fas fa-book"></i> <span>Enem</span></a></li>
+                    <li><a href="contrate.html" class="nav-item"><i class="fas fa-clipboard-list"></i>
+                            <span>Contrate-nos</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="configuracoes-Estudex.html" class="nav-item"><i class="fas fa-cog"></i>
+                    <span>Configurações</span></a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="enem-container">
+
+                <!-- CARD GRANDE -->
+                <div class="enem-card tema-card">
+                    <h2 class="card-title-light">
+                        <i class="fas fa-lightbulb"></i> Tema da Semana
+                    </h2>
+
+                    <div class="tema-oficial">
+                        <h3><i class="fas fa-user-edit"></i> Tema Oficial do Professor</h3>
+                        <p id="temaProfessor">
+                            A importância da educação financeira nas escolas brasileiras.
+                        </p>
+                    </div>
+
+                    <div class="tema-gerado">
+                        <h3><i class="fas fa-random"></i> Gerar Tema Aleatório</h3>
+                        <button class="btn-secondary" id="btnGerarTema">
+                            <i class="fas fa-bolt"></i> Gerar Tema
+                        </button>
+
+                        <div id="temaAleatorioBox" class="tema-box hidden">
+                            <p id="temaAleatorio"></p>
+                            <small id="dataTema"></small>
+                            <button class="btn-secondary usar-tema" id="usarTema">
+                                Usar esse Tema
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HISTÓRICO ALEATÓRIO -->
+                <div class="enem-card historico-card">
+                    <h3 class="card-title-light">
+                        <i class="fas fa-random"></i> Últimos 5 Temas Aleatórios
+                    </h3>
+                    <ul id="listaHistoricoAleatorio"></ul>
+                </div>
+
+                <!-- HISTÓRICO PROFESSOR -->
+                <div class="enem-card historico-card">
+                    <h3 class="card-title-light">
+                        <i class="fas fa-user-edit"></i> Últimos 5 Temas do Professor
+                    </h3>
+                    <ul id="listaHistoricoProfessor"></ul>
+                </div>
+
+            </div>
+    </section>
+    <script src="js/tema-semana.js"></script>
+</body>
+
+</html>

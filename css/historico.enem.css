@@ -1,0 +1,41 @@
+/* css/enem.css - Estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1E1E1E;
+    color: #E0E0E0;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Estilo da sidebar */
+.sidebar {
+    background: #1E1E1E;
+    border-right: 1px solid #3D3D3D;
+    height: 100vh;
+    position: fixed;
+    width: 250px;
+}
+
+.main-content {
+    margin-left: 250px;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Cores dos cards */
+.card-title-light {
+    color: #BB86FC;
+    font-size: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-title-light i {
+    color: #a21fa2;
+}

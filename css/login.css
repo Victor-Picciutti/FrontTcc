@@ -1,191 +1,683 @@
+@import url('https://fonts.googleapis.com/css2?family=Chunk+Five&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montaser+Arabic&display=swap');
+
+
+:root {
+  --primary-color: #BB86FC;     /* roxo neon claro */
+  --secondary-color: #a21fa2;   /* roxo vibrante */
+  --dark-bg: #0a0e27;           /* fundo muito escuro */
+  --card-bg: rgba(15, 20, 40, 0.7);  /* card com transparência */
+  --text-primary: #ffffff;      /* texto branco */
+  --text-secondary: #b0b0c0;    /* texto cinza claro */
+  --border-color: rgba(187, 134, 252, 0.2);
+  --glow-color: #BB86FC;
+  --glow-color-secondary: #a21fa2;
+}
+
+/* ============================================
+ RESET E ESTILOS GLOBAIS
+ ============================================ */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html, body {
-    height: 100%;
-    width: 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--text-primary);
+  line-height: 1.6;
 }
 
-.container {
-    background-color: #fff;
-    border-radius: 20px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-    position: relative;
-    overflow: hidden;
-    width: 900px;
-    max-width: 90%;
-    height: 600px;
-    max-height: 90%;
-    display: flex;
+/* ============================================
+ FUNDO ANIMADO
+ ============================================ */
+.background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
 }
 
-.form-container {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    width: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.6s ease-in-out;
+.gradient-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a0f3d 50%, #0a0e27 100%);
+  animation: gradientShift 8s ease infinite;
 }
 
-.sign-in { left: 0; z-index: 2; }
-.container.active .sign-in { transform: translateX(100%); }
-
-.sign-up { left: 0; opacity: 0; z-index: 1; }
-.container.active .sign-up { transform: translateX(100%); opacity: 1; z-index: 5; animation: move 0.6s; }
-
-@keyframes move {
-    0%, 49.99% { opacity: 0; z-index: 1; }
-    50%, 100% { opacity: 1; z-index: 5; }
+@keyframes gradientShift {
+  0%, 100% {
+      background: linear-gradient(135deg, #0a0e27 0%, #1a0f3d 50%, #0a0e27 100%);
+  }
+  50% {
+      background: linear-gradient(135deg, #1a0f3d 0%, #2d1b4e 50%, #1a0f3d 100%);
+  }
 }
 
-form {
-    background-color: #fff;
-    width: 80%;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* Canvas para partículas */
+#particleCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
-form h1 {
+/* Linhas animadas no fundo */
+.animated-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+      linear-gradient(90deg, transparent 0%, rgba(187, 134, 252, 0.05) 50%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, rgba(162, 31, 162, 0.03) 50%, transparent 100%);
+  background-size: 200% 200%, 200% 200%;
+  animation: linesMove 20s linear infinite;
+}
+
+@keyframes linesMove {
+  0% {
+      background-position: 0% 0%, 0% 0%;
+  }
+  100% {
+      background-position: 100% 100%, 100% 100%;
+  }
+}
+
+/* ============================================
+ CONTAINER PRINCIPAL
+ ============================================ */
+.login-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+/* ============================================
+ CARD DE LOGIN (GLASSMORPHISM)
+ ============================================ */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 50px 40px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 25px rgba(187, 134, 252, 0.15),
+  inset 0 0 20px rgba(187, 134, 252, 0.05);
+transition: box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-card:hover {
+  box-shadow: 0 0 35px rgba(187, 134, 252, 0.25),
+              inset 0 0 25px rgba(187, 134, 252, 0.08);
+}
+
+@keyframes cardFadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+  }
+}
+
+/* Efeito de brilho no card */
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(187, 134, 252, 0.1) 0%, transparent 70%);
+  animation: cardGlow 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+
+
+
+@keyframes cardGlow {
+  0%, 100% {
+      transform: translate(0, 0);
+  }
+  50% {
+      transform: translate(-20px, -20px);
+  }
+}
+
+/* ============================================
+ LOGO DO ESTUDEX
+ ============================================ */
+
+ .logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  animation: logoFloat 3s ease-in-out infinite;
+  gap: 10px; /* espaço entre mascote e texto */
+}
+
+/* Mascote (ornitorrinco) */
+.mascot-image {
+  width: 90px; /* tamanho proporcional ao texto */
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(187, 134, 252, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.mascot-image:hover {
+  transform: scale(1.05);
+}
+
+/* Container do texto ESTUDEX */
+.logo-estudex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Texto "ESTUDE" */
+.logo-estude {
+  font-family: "Chunk Five", serif;
+  font-size: 2.6rem;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+}
+
+/* Letra "X" roxa neon */
+.logo-x {
+  font-family: "Montaser Arabic", sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--primary-color);
+}
+
+/* Animação de flutuação */
+@keyframes logoFloat {
+  0%, 100% {
+      transform: translateY(0px);
+  }
+  50% {
+      transform: translateY(-6px);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .mascot-image {
+    width: 70px;
+  }
+
+  .logo-estude {
     font-size: 2rem;
-    color: #333;
-    margin-bottom: 15px;
+  }
+
+  .logo-x {
+    font-size: 2.4rem;
+  }
 }
 
-form span {
-    font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 25px;
+@media (max-width: 480px) {
+  .mascot-image {
+    width: 60px;
+  }
+
+  .logo-estude {
+    font-size: 1.8rem;
+  }
+
+  .logo-x {
+    font-size: 2.2rem;
+  }
 }
 
-form input {
-    width: 100%;
-    padding: 12px 15px;
-    margin: 10px 0;
-    border-radius: 12px;
-    border: 1px solid #ddd;
-    outline: none;
-    transition: all 0.3s ease;
+
+
+@keyframes logoFloat {
+  0%, 100% {
+      transform: translateY(0px);
+  }
+  50% {
+      transform: translateY(-10px);
+  }
 }
 
-form input:focus {
-    border-color: #764ba2;
-    box-shadow: 0 0 8px rgba(118,75,162,0.4);
+.mascot-image {
+  width: 300px;
+  height: 300px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px rgba(187, 134, 252, 0.3));
 }
 
-form button {
-    width: 50%;
-    padding: 12px 0;
-    margin-top: 20px;
-    border-radius: 25px;
-    border: none;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: #fff;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: all 0.3s ease;
+/* ============================================
+ TÍTULOS E TEXTOS
+ ============================================ */
+.login-title {
+  font-size: 42px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  min-height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
 }
 
-form button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(118,75,162,0.3);
+.title-estude {
+  color: var(--text-primary);
+  animation: fadeInLeft 0.8s ease-out;
 }
 
-a {
-    color: #764ba2;
-    font-size: 0.85rem;
-    text-decoration: none;
-    margin-top: 10px;
+.title-x {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInRight 0.8s ease-out 0.2s both;
 }
 
-.toggle-container {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 50%;
-    height: 100%;
-    overflow: hidden;
-    transition: all 0.6s ease-in-out;
-    border-radius: 200px 0 0 200px;
-    z-index: 1000;
+@keyframes fadeInLeft {
+  from {
+      opacity: 0;
+      transform: translateX(-20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateX(0);
+  }
 }
 
-.container.active .toggle-container {
-    transform: translateX(-100%);
-    border-radius: 0 200px 200px 0;
+@keyframes fadeInRight {
+  from {
+      opacity: 0;
+      transform: translateX(20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateX(0);
+  }
 }
 
-.toggle {
-    background: linear-gradient(135deg, #764ba2, #667eea);
-    color: #fff;
-    position: relative;
-    left: -100%;
-    width: 200%;
-    height: 100%;
-    transform: translateX(0);
-    transition: all 0.6s ease-in-out;
-    display: flex;
+.login-subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 40px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
 }
 
-.container.active .toggle { transform: translateX(50%); }
-
-.toggle-panel {
-    width: 50%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 40px;
-    text-align: center;
-    transition: all 0.6s ease-in-out;
+/* ============================================
+ FORMULÁRIO
+ ============================================ */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-bottom: 30px;
 }
 
-.toggle-left { transform: translateX(-200%); }
-.container.active .toggle-left { transform: translateX(0); }
-
-.toggle-right { transform: translateX(0); }
-.container.active .toggle-right { transform: translateX(200%); }
-
-.toggle-panel h1 {
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 15px;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.toggle-panel p {
-    font-size: 1rem;
-    margin-bottom: 25px;
-    color: #f0f0f0;
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-.hidden {
-    border: 2px solid #fff;
-    border-radius: 25px;
-    padding: 10px 25px;
-    background: transparent;
-    color: #fff;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
+/* ============================================
+ INPUTS COM EFEITO NEON
+ ============================================ */
+.input-wrapper {
+  position: relative;
 }
 
-.hidden:hover {
-    background-color: rgba(255,255,255,0.2);
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-family: inherit;
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.form-label {
+  color: #d2b8ff;
+}
+
+
+
+
+/* Efeito ao focar no input */
+.form-input:focus {
+  outline: none;
+  background: rgba(187, 134, 252, 0.08);
+  border-color: var(--primary-color);
+  box-shadow: 
+      0 0 15px rgba(187, 134, 252, 0.3),
+      inset 0 0 15px rgba(187, 134, 252, 0.05);
+}
+
+/* Glow animado do input */
+.input-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at center, rgba(187, 134, 252, 0.2) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.form-input:focus ~ .input-glow {
+  opacity: 1;
+  animation: inputGlowPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes inputGlowPulse {
+  0%, 100% {
+      box-shadow: 0 0 10px rgba(187, 134, 252, 0.3);
+  }
+  50% {
+      box-shadow: 0 0 20px rgba(187, 134, 252, 0.5);
+  }
+}
+
+/* ============================================
+ BOTÃO DE LOGIN
+ ============================================ */
+.login-button {
+  width: 100%;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+      0 0 20px rgba(187, 134, 252, 0.4),
+      0 0 40px rgba(187, 134, 252, 0.2);
+  margin-top: 10px;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+      0 0 30px rgba(187, 134, 252, 0.6),
+      0 0 60px rgba(187, 134, 252, 0.3);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+/* Animação de pulso no botão */
+.login-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.login-button:hover::before {
+  animation: buttonPulse 0.6s ease-out;
+}
+
+@keyframes buttonPulse {
+  0% {
+      width: 0;
+      height: 0;
+      opacity: 1;
+  }
+  100% {
+      width: 300px;
+      height: 300px;
+      opacity: 0;
+  }
+}
+
+/* Glow animado do botão */
+.button-glow {
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  animation: buttonGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes buttonGlow {
+  0%, 100% {
+      transform: translate(0, 0);
+  }
+  50% {
+      transform: translate(-10px, -10px);
+  }
+}
+
+.button-text {
+  position: relative;
+  z-index: 2;
+}
+
+/* ============================================
+ LINKS ADICIONAIS
+ ============================================ */
+.login-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  position: relative;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transition: width 0.3s ease;
+}
+
+.link:hover {
+  color: var(--primary-color);
+}
+
+.link:hover::after {
+  width: 100%;
+}
+
+.link-separator {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+ RESPONSIVIDADE
+ ============================================ */
+@media (max-width: 768px) {
+  .login-card {
+      padding: 40px 30px;
+      max-width: 90%;
+  }
+
+  .login-title {
+      font-size: 28px;
+  }
+
+  .form-input {
+      padding: 12px 14px;
+      font-size: 13px;
+  }
+
+  .login-button {
+      padding: 12px 16px;
+      font-size: 14px;
+  }
+
+  .logo-box {
+      width: 70px;
+      height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+      padding: 30px 20px;
+      border-radius: 15px;
+  }
+
+  .login-title {
+      font-size: 24px;
+  }
+
+  .login-subtitle {
+      font-size: 12px;
+  }
+
+  .form-label {
+      font-size: 12px;
+  }
+
+  .form-input {
+      padding: 11px 12px;
+      font-size: 12px;
+  }
+
+  .login-button {
+      padding: 11px 14px;
+      font-size: 12px;
+      letter-spacing: 1px;
+  }
+
+  .logo-box {
+      width: 60px;
+      height: 60px;
+  }
+
+  .login-links {
+      font-size: 12px;
+      gap: 8px;
+  }
+}
+
+/* ============================================
+ ANIMAÇÃO DE CARREGAMENTO (para quando clicar no botão)
+ ============================================ */
+.login-button.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.login-button.loading .button-text {
+  animation: loadingPulse 1s ease-in-out infinite;
+}
+
+@keyframes loadingPulse {
+  0%, 100% {
+      opacity: 1;
+  }
+  50% {
+      opacity: 0.5;
+  }
+}
+
+/* ============================================
+ ANIMAÇÃO DE SUCESSO
+ ============================================ */
+.login-button.success {
+  background: linear-gradient(135deg, #00d084, #00b366);
+  box-shadow: 
+      0 0 20px rgba(0, 208, 132, 0.4),
+      0 0 40px rgba(0, 208, 132, 0.2);
+}
+
+.login-button.success::after {
+  content: '✓';
+  position: absolute;
+  right: 15px;
+  animation: successCheck 0.5s ease-out;
+}
+
+@keyframes successCheck {
+  from {
+      opacity: 0;
+      transform: scale(0);
+  }
+  to {
+      opacity: 1;
+      transform: scale(1);
+  }
 }

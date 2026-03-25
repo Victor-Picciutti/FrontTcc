@@ -3,11 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet" href="">
-    <script src="" defer></script>
-    <title>Home</title>
+    <title>EstudeX | Home</title>
+    <link rel="stylesheet" href="css/style-home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/homeEstudeX.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/themes.css">
 </head>
 <body>
+
+
+  
+        
+
+    <section class="user-dashboard">
+        <!-- SIDEBAR (Menu Lateral) -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-bars menu-icon" id="menu-toggle"></i>
+                <span class="logo-text">EstudeX</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="home-Estudex.html" class="nav-item active"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                    <li><a href="perfil-Estudex.html" class="nav-item"><i class="fas fa-user"></i> <span>Perfil</span></a></li>
+                    <li><a href="duvidas-Estudex.html" class="nav-item"><i class="fas fa-question-circle"></i> <span>Dúvidas</span></a></li>
+                    <li><a href="atividades-Estudex.html" class="nav-item"><i class="fas fa-tasks"></i> <span>Atividades</span></a></li>
+                    <li><a href="desempenho-Estudex.html" class="nav-item"><i class="fas fa-chart-line"></i> <span>Desempenho</span></a></li>
+                    <li><a href="enem.html" class="nav-item"><i class="fas fa-book"></i> <span>Enem</span></a></li>
+                    <li><a href="contrate.html" class="nav-item"><i class="fas fa-clipboard-list"></i> <span>Contrate-nos</span></a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="configuracoes-Estudex.html" class="nav-item"><i class="fas fa-cog"></i> <span>Configurações</span></a>
+            </div>
+        </div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="dashboard-content">
+            <!-- CABEÇALHO COM NOTIFICAÇÕES -->
+            <div class="header-top">
+                <h1 class="page-title"><i class="fas fa-home"></i> Home</h1>
+                <div class="notifications-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+            </div>
+
+            <!-- CARD PRINCIPAL DE BOAS-VINDAS -->
+            <div class="welcome-card">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">Bem-vindo(a), Dudinha Linda!</h2>
+                    <p class="welcome-description">
+                        Aqui você encontra um resumo completo do seu progresso, informações gerais sobre seus estudos, 
+                        atalhos rápidos para as principais funcionalidades e um planejamento personalizado para otimizar seu aprendizado.
+                    </p>
+                    <button class="btn-primary-large">
+                        <i class="fas fa-book"></i> Acessar Plano de Estudo
+                    </button>
+                </div>
+                <div class="welcome-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+            </div>
+
+            <!-- GRID PRINCIPAL: Próximas Ações + Atividades Recentes -->
+            <div class="home-grid">
+                <!-- CARD: PRÓXIMAS AÇÕES -->
+                <div class="next-actions-card">
+                    <h3 class="card-title-light"><i class="fas fa-list-check"></i> Próximas Ações</h3>
+                    <ul class="actions-list">
+                        <li class="action-item">
+                            <i class="fas fa-book"></i>
+                            <span>Consultar plano de estudo</span>
+                        </li>
+                        <li class="action-item">
+                            <i class="fas fa-comments"></i>
+                            <span>Mensagens dos professores</span>
+                        </li>
+                        <li class="action-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Consultar desempenho</span>
+                        </li>
+                        <li class="action-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Ver cronograma</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CARD: ATIVIDADES RECENTES -->
+                <div class="recent-activities-card">
+                    <h3 class="card-title-light"><i class="fas fa-history"></i> Atividades Recentes</h3>
+                    <div class="activity-summary">
+                        <div class="activity-item completed">
+                            <span class="activity-label">Última Concluída:</span>
+                            <span class="activity-name">Quiz - História Geral</span>
+                            <span class="activity-date">Há 2 dias</span>
+                        </div>
+                        <div class="activity-item pending">
+                            <span class="activity-label">Próxima Pendente:</span>
+                            <span class="activity-name">Exercício 01 - Matemática</span>
+                            <span class="activity-date">Prazo: 25 de Nov</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD: RESUMO DO PROGRESSO -->
+            <div class="progress-summary-card">
+                <h3 class="card-title-light"><i class="fas fa-chart-pie"></i> Resumo do Meu Progresso</h3>
+                <div class="progress-indicators">
+                    <div class="indicator">
+                        <div class="indicator-circle">
+                            <span class="indicator-value">68%</span>
+                        </div>
+                        <span class="indicator-label">Progresso Semanal</span>
+                    </div>
+                    <div class="indicator">
+                        <div class="indicator-circle">
+                            <span class="indicator-value">12.5h</span>
+                        </div>
+                        <span class="indicator-label">Horas de Estudo</span>
+                    </div>
+                    <div class="indicator">
+                        <div class="indicator-circle">
+                            <span class="indicator-value">82%</span>
+                        </div>
+                        <span class="indicator-label">Taxa de Acerto</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATALHOS RÁPIDOS -->
+            <div class="quick-shortcuts">
+                <h3 class="card-title-light"><i class="fas fa-bolt"></i> Atalhos Rápidos</h3>
+                <div class="shortcuts-grid">
+                    <a href="atividades-Estudex.html" class="shortcut-btn">
+                        <i class="fas fa-tasks"></i>
+                        <span>Atividades</span>
+                    </a>
+                    <a href="duvidas-Estudex.html" class="shortcut-btn">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Dúvidas</span>
+                    </a>
+                    <a href="desempenho-Estudex.html" class="shortcut-btn">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Desempenho</span>
+                    </a>
+                    <a href="enem.html" class="shortcut-btn">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>ENEM</span>
+                    </a>
+                </div>
+            </div>
+
+        </main>
+    </section>
     
+    <!-- Scripts -->
+    <script src="js/homeEstudeX.js"></script>
+    <script src="js/themes.js"></script>
+
 </body>
 </html>

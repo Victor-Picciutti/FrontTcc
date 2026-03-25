@@ -1,0 +1,21 @@
+{
+  "name": "estudex-tcc-v.1(parte-professor)",
+  "version": "1.0.0",
+  "description": "",
+  "main": "react-component.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO/issues"
+  },
+  "homepage": "https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO#readme"
+}

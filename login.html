@@ -1,54 +1,86 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EstudaX</title>
-  <link rel="stylesheet" href="css/login.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstudeX - Login Futurista</title>
+    <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
-  <div class="container" id="container">
-    <!-- Cadastro -->
-    <div class="form-container sign-up">
-      <form>
-        <h1>Criar Conta</h1>
-        <span>ou use seu e-mail institucional para cadastro</span>
-        <input type="text" placeholder="Nome" />
-        <input type="email" placeholder="E-mail" />
-        <input type="password" placeholder="Senha" />
-        <button type="button">Cadastrar</button>
-      </form>
+    <!-- Fundo animado com partículas e gradiente -->
+    <div class="background-container">
+        <div class="gradient-bg"></div>
+        <canvas id="particleCanvas"></canvas>
+        <div class="animated-lines"></div>
     </div>
 
-    <!-- Login -->
-    <div class="form-container sign-in">
-      <form>
-        <h1>Entrar</h1>
-        <span>ou use seu e-mail institucional e senha</span>
-        <input type="email" placeholder="E-mail" />
-        <input type="password" placeholder="Senha" />
-        <a href="#">Esqueceu sua senha?</a>
-        <button type="button">Entrar</button>
-      </form>
-    </div>
+    <!-- Container principal -->
+    <div class="login-container">
+        
+        <div class="login-card">
+            <!-- Logo do EstudeX (Mascote) -->
+            <div class="logo-container">
+                <img src="img/logopng.png" alt="EstudeX Mascot" class="mascot-image">
+            </div>
 
-    <!-- Painel Toggle -->
-    <div class="toggle-container">
-      <div class="toggle">
-        <div class="toggle-panel toggle-left">
-          <h1>Bem-vindo de volta!</h1>
-          <p>Faça login para continuar</p>
-          <button class="hidden" id="login">Entrar</button>
+            <!-- Título com split color (ESTUDE branco + X roxo) -->
+
+            <div class="logo-estudex">
+                <span class="logo-estude">ESTUDE</span><span class="logo-x">X</span>
+            </div>
+            
+            
+            <!-- Formulário de login -->
+            <form class="login-form" id="loginForm">
+                <!-- Campo de e-mail -->
+                <div class="form-group">
+                    <label for="email" class="form-label">E-mail</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="seu@email.com"
+                            required
+                        >
+                        <div class="input-glow"></div>
+                    </div>
+                </div>
+
+                <!-- Campo de senha -->
+                <div class="form-group">
+                    <label for="password" class="form-label">Senha</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="••••••••"
+                            required
+                        >
+                        <div class="input-glow"></div>
+                    </div>
+                </div>
+
+                <!-- Botão de login -->
+                <button type="submit" class="login-button" id="loginBtn">
+                    <span class="button-text">Entrar</span>
+                    <div class="button-glow"></div>
+                </button>
+            </form>
+
+            <!-- Links adicionais -->
+            <div class="login-links">
+                <a href="#" class="link forgot-password">Esqueci minha senha</a>
+                <span class="link-separator">•</span>
+                <a href="#" class="link create-account">Criar conta</a>
+            </div>
         </div>
-        <div class="toggle-panel toggle-right">
-          <h1>Olá, estudante!</h1>
-          <p>Crie sua conta para começar sua jornada</p>
-          <button class="hidden" id="register">Cadastrar</button>
-        </div>
-      </div>
     </div>
-  </div>
 
-  <script src="js/login.js"></script>
+    <!-- Scripts -->
+    <script src="js/login.js"></script>
 </body>
 </html>
