@@ -1,20 +1,14 @@
+
 // professor-criar-atividade.js
 document.addEventListener("DOMContentLoaded", function () {
     console.log('👨‍🏫 Página do Professor - Criar Atividade carregada');
 
     // Elementos do DOM
     const selectTipo = document.getElementById('tipoAtividade');
-    const secaoRedacao = document.getElementById('secaoRedacao');
-    const secaoQuestao = document.getElementById('secaoQuestao');
-    const secaoVideoaula = document.getElementById('secaoVideoaula');
-    const secaoSimulado = document.getElementById('secaoSimulado');
     const selectTurma = document.getElementById('turma');
     const selectDisciplina = document.getElementById('disciplina');
     const btnSalvar = document.getElementById('btnSalvarAtividade');
-    const btnAdicionarQuestao = document.getElementById('btnAdicionarQuestao');
-    const listaQuestoes = document.getElementById('listaQuestoes');
-    const dataCriacao = document.getElementById('dataCriacao');
-    
+
     // Estado das questões
     let contadorQuestoes = 0;
     let questoes = [];
@@ -22,77 +16,24 @@ document.addEventListener("DOMContentLoaded", function () {
     // =============================================
     // PREENCHER DATA DE CRIAÇÃO AUTOMATICAMENTE
     // =============================================
-    function preencherDataAtual() {
-        const hoje = new Date();
-        const dia = String(hoje.getDate()).padStart(2, '0');
-        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
-        const ano = hoje.getFullYear();
-        
-        dataCriacao.value = `${dia}/${mes}/${ano}`;
-    }
-    preencherDataAtual();
-
-    // =============================================
-    // MOSTRAR/ESCONDER SEÇÕES CONFORME TIPO
-    // =============================================
-    selectTipo.addEventListener('change', function() {
-        const tipo = this.value;
-        
-        // Esconder todas as seções primeiro
-        const secoes = [secaoRedacao, secaoQuestao, secaoVideoaula, secaoSimulado];
-        secoes.forEach(secao => {
-            if (secao) secao.style.display = 'none';
-        });
-        
-        // Remover required de todos os campos específicos
-        document.querySelectorAll('.atividade-specific [required]').forEach(campo => {
-            campo.required = false;
-        });
-        
-        // Mostrar seção correspondente
-        switch(tipo) {
-            case 'redacao':
-                secaoRedacao.style.display = 'block';
-                document.querySelectorAll('#secaoRedacao [required]').forEach(c => c.required = true);
-                break;
-            case 'questao':
-                secaoQuestao.style.display = 'block';
-                document.querySelectorAll('#secaoQuestao [required]').forEach(c => c.required = true);
-                if (questoes.length === 0) adicionarQuestao();
-                break;
-            case 'videoaula':
-                secaoVideoaula.style.display = 'block';
-                document.querySelectorAll('#secaoVideoaula [required]').forEach(c => c.required = true);
-                break;
-            case 'simulado':
-                secaoSimulado.style.display = 'block';
-                document.querySelectorAll('#secaoSimulado [required]').forEach(c => c.required = true);
-                break;
-        }
-    });
-
-    // =============================================
-    // FUNÇÕES PARA QUESTÕES
-    // =============================================
     
-    btnAdicionarQuestao.addEventListener('click', adicionarQuestao);
-    
+
     function adicionarQuestao() {
         const tipoQuestao = document.getElementById('tipoQuestao').value;
-        
+
         if (!tipoQuestao) {
             alert('Selecione o tipo de questão primeiro!');
             return;
         }
-        
+
         contadorQuestoes++;
         const questaoId = `questao_${contadorQuestoes}`;
-        
+
         const questaoDiv = document.createElement('div');
         questaoDiv.className = 'questao-card';
         questaoDiv.id = questaoId;
         questaoDiv.dataset.tipo = tipoQuestao;
-        
+
         let htmlQuestao = `
             <div class="questao-header">
                 <span class="questao-titulo">Questão ${contadorQuestoes}</span>
@@ -102,7 +43,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </div>
             <textarea class="questao-enunciado" placeholder="Digite o enunciado da questão..." rows="3" required></textarea>
         `;
-        
+
         if (tipoQuestao === 'alternativa') {
             htmlQuestao += `
                 <div class="alternativas-container" id="${questaoId}_alternativas">
@@ -135,18 +76,18 @@ document.addEventListener("DOMContentLoaded", function () {
                 </div>
             `;
         }
-        
+
         questaoDiv.innerHTML = htmlQuestao;
         listaQuestoes.appendChild(questaoDiv);
-        
+
         questoes.push({
             id: questaoId,
             tipo: tipoQuestao
         });
     }
-    
+
     // Funções globais
-    window.removerQuestao = function(questaoId) {
+    window.removerQuestao = function (questaoId) {
         const questao = document.getElementById(questaoId);
         if (questao) {
             questao.remove();
@@ -154,22 +95,22 @@ document.addEventListener("DOMContentLoaded", function () {
             renumerarQuestoes();
         }
     };
-    
-    window.adicionarAlternativa = function(questaoId) {
+
+    window.adicionarAlternativa = function (questaoId) {
         const container = document.getElementById(`${questaoId}_alternativas`);
         const alternativaCount = container.querySelectorAll('.alternativa-item').length;
         const letra = String.fromCharCode(65 + alternativaCount);
-        
+
         const novaAlternativa = document.createElement('div');
         novaAlternativa.className = 'alternativa-item';
         novaAlternativa.innerHTML = `
             <input type="radio" name="${questaoId}_correta" value="${alternativaCount}" required>
             <input type="text" placeholder="Alternativa ${letra}" class="alternativa-texto" required>
         `;
-        
+
         container.insertBefore(novaAlternativa, container.querySelector('.btn-adicionar-alternativa'));
     };
-    
+
     function renumerarQuestoes() {
         const questoesCards = document.querySelectorAll('.questao-card');
         questoesCards.forEach((card, index) => {
@@ -181,27 +122,27 @@ document.addEventListener("DOMContentLoaded", function () {
     // =============================================
     // VALIDAÇÃO E SALVAMENTO (Adaptado para backend)
     // =============================================
-    btnSalvar.addEventListener('click', async function() {
+    btnSalvar.addEventListener('click', async function () {
         // Validações básicas
         if (!selectTipo.value) {
             alert('Selecione o tipo de atividade!');
             return;
         }
-        
+
         if (!selectTurma.value) {
             alert('Selecione a turma!');
             return;
         }
-        
+
         if (!selectDisciplina.value) {
             alert('Selecione a disciplina!');
             return;
         }
-        
+
         // Mostrar loading
         btnSalvar.disabled = true;
         btnSalvar.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando...';
-        
+
         // Construir objeto da atividade
         const atividade = {
             id: Date.now(),
@@ -213,10 +154,10 @@ document.addEventListener("DOMContentLoaded", function () {
             criadoPor: 'Professor', // Seria substituído pelo ID do professor no backend
             createdAt: new Date().toISOString()
         };
-        
+
         // Adicionar campos específicos conforme o tipo
         try {
-            switch(selectTipo.value) {
+            switch (selectTipo.value) {
                 case 'redacao':
                     atividade.titulo = document.getElementById('tituloRedacao').value;
                     atividade.tema = document.getElementById('temaRedacao').value;
@@ -224,22 +165,22 @@ document.addEventListener("DOMContentLoaded", function () {
                     atividade.instrucoes = document.getElementById('instrucoes').value;
                     atividade.dataEntrega = document.getElementById('dataEntregaRedacao').value;
                     atividade.notaMaxima = document.getElementById('notaMaximaRedacao').value;
-                    
+
                     if (!atividade.titulo || !atividade.tema || !atividade.textoApoio) {
                         throw new Error('Preencha todos os campos obrigatórios da redação!');
                     }
                     break;
-                    
+
                 case 'questao':
                     atividade.tipoQuestao = document.getElementById('tipoQuestao').value;
                     atividade.dificuldade = document.getElementById('dificuldadeQuestao').value;
                     atividade.questoes = coletarQuestoes();
-                    
+
                     if (!atividade.tipoQuestao || atividade.questoes.length === 0) {
                         throw new Error('Adicione pelo menos uma questão válida!');
                     }
                     break;
-                    
+
                 case 'videoaula':
                     atividade.titulo = document.getElementById('tituloVideoaula').value;
                     atividade.descricao = document.getElementById('descricaoVideoaula').value;
@@ -247,12 +188,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     atividade.duracao = document.getElementById('duracaoVideo').value;
                     atividade.materiais = document.getElementById('materiaisComplementares').value;
                     atividade.topicos = document.getElementById('topicosAula').value;
-                    
+
                     if (!atividade.titulo || !atividade.descricao || !atividade.urlVideo) {
                         throw new Error('Preencha todos os campos obrigatórios da videoaula!');
                     }
                     break;
-                    
+
                 case 'simulado':
                     atividade.titulo = document.getElementById('tituloSimulado').value;
                     atividade.quantidadeQuestoes = document.getElementById('quantidadeQuestoes').value;
@@ -262,44 +203,44 @@ document.addEventListener("DOMContentLoaded", function () {
                     atividade.instrucoes = document.getElementById('instrucoesSimulado').value;
                     atividade.mostrarGabarito = document.getElementById('mostrarGabarito').checked;
                     atividade.permitirTentativas = document.getElementById('permitirTentativas').checked;
-                    
+
                     if (!atividade.titulo || atividade.materias.length === 0) {
                         throw new Error('Preencha todos os campos obrigatórios do simulado!');
                     }
                     break;
             }
-            
+
             // Salvar no localStorage (temporário - será substituído pelo backend)
             salvarLocalmente(atividade);
-            
+
             // Simular envio para backend
             // const response = await fetch('/api/atividades', {
             //     method: 'POST',
             //     headers: { 'Content-Type': 'application/json' },
             //     body: JSON.stringify(atividade)
             // });
-            
+
             // if (!response.ok) throw new Error('Erro ao salvar no servidor');
-            
+
             alert('✅ Atividade criada com sucesso!');
             window.location.href = 'professor-atividades.html';
-            
+
         } catch (error) {
             alert('❌ ' + error.message);
             btnSalvar.disabled = false;
             btnSalvar.innerHTML = '<i class="fas fa-save"></i> Publicar Atividade';
         }
     });
-    
+
     function coletarQuestoes() {
         const questoesArray = [];
-        
+
         document.querySelectorAll('.questao-card').forEach(card => {
             const questao = {
                 enunciado: card.querySelector('.questao-enunciado').value,
                 tipo: card.dataset.tipo
             };
-            
+
             if (questao.tipo === 'alternativa') {
                 questao.alternativas = [];
                 card.querySelectorAll('.alternativa-item').forEach((item, index) => {
@@ -312,16 +253,38 @@ document.addEventListener("DOMContentLoaded", function () {
                 const radio = card.querySelector('input[type="radio"]:checked');
                 questao.correta = radio ? radio.value === 'true' : false;
             }
-            
+
             questoesArray.push(questao);
         });
-        
+
         return questoesArray;
     }
-    
+
     function salvarLocalmente(atividade) {
         let atividades = JSON.parse(localStorage.getItem('atividades_professor')) || [];
         atividades.push(atividade);
         localStorage.setItem('atividades_professor', JSON.stringify(atividades));
     }
+
+    const selectSerie = document.getElementById("serie");
+
+    async function carregarTurmas() {
+        try {
+            const response = await fetch("http://localhost:8080/series");
+            const series = await response.json();
+
+            selectSerie.innerHTML = '<option value="">Selecione a turma</option>';
+
+            series.forEach(serie => {
+                const option = document.createElement("option");
+                option.value = serie.id;
+                option.textContent = serie.nomeSerie;
+                selectSerie.appendChild(option);
+            });
+
+        } catch (error) {
+            console.error("Erro ao carregar turmas:", error);
+        }
+    }
+        carregarTurmas(); // chama direto, sem outro DOMContentLoaded
 });

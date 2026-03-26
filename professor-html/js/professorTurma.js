@@ -487,7 +487,7 @@ class ProfessorDashboard {
             const todosAlunos = await response.json();
             console.log('3 - recebeu JSON', todosAlunos);
 
-            const alunos = todosAlunos; // 👈 FALTAVA ISSO
+            const alunos = todosAlunos; 
 
             if (alunos && alunos.length > 0) {
                 alunosContainer.innerHTML = alunos.map(aluno => `
@@ -497,15 +497,6 @@ class ProfessorDashboard {
         </div>
         <div class="aluno-info">
             <h4>${aluno.nome}</h4>
-            <p>
-                <i class="fas fa-chart-line"></i> XP: ${aluno.xp || 0}
-            </p>
-            <p>
-                <i class="fas fa-map-marker-alt"></i> ${aluno.cidade || ''} - ${aluno.uf || ''}
-            </p>
-            <p>
-                <i class="fas fa-graduation-cap"></i> ${aluno.serie?.nomeSerie || ''}
-            </p>
         </div>
     </div>
 `).join('');
@@ -514,39 +505,9 @@ class ProfessorDashboard {
             }
         } catch (error) {
             console.error('ERRO REAL:', error);
-            alert('DEU ERRO, OLHA O CONSOLE');
         }
     }
 
-    getAlunosMockados(turmaId) {
-        const alunosPorTurma = {
-
-
-
-
-
-
-
-        };
-
-        const alunos = alunosPorTurma[turmaId] || alunosPorTurma[12];
-
-        return alunos.map(aluno => `
-            <div class="aluno-card">
-                <div class="aluno-avatar">${aluno.avatar}</div>
-                <div class="aluno-info">
-                    <h4>${aluno.nome} ${aluno.sobrenome}</h4>
-                    <p>
-                        <i class="fas fa-chart-line"></i> Nível ${aluno.nivel}
-                    </p>
-                    <p>
-                        <i class="fas fa-circle ${aluno.status === 'ativo' ? 'status-completed' : 'status-error'}"></i>
-                        ${aluno.status === 'ativo' ? 'Ativo' : 'Inativo'}
-                    </p>
-                </div>
-            </div>
-        `).join('');
-    }
 
     // ========== ESTATÍSTICAS DO FOOTER ==========
     async carregarEstatisticasFooter() {
